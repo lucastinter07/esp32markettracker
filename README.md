@@ -6,7 +6,7 @@ A standalone desk terminal that shows live stock and market data on a 3.5" touch
 
 ![The Market Tracker on a desk](docs/images/photos/hero-front.jpg)
 
-**Documents:** [demo video (MP4, 83 s)](docs/video/market-tracker-demo.mp4) · [one-page spec sheet (PDF)](docs/spec-sheet/ESP32-Market-Tracker-Spec-Sheet.pdf) · [full data sheet (PDF, 14 pages)](docs/data-sheet/ESP32-Market-Tracker-Data-Sheet.pdf) · [enclosure drawings](docs/drawings/enclosure/) · [wiring diagram](docs/drawings/wiring.svg) · [bill of materials](docs/bom.csv)
+**Documents:** [demo video (MP4, 83 s)](docs/video/market-tracker-demo.mp4) · [one-page spec sheet (PDF)](docs/spec-sheet/ESP32-Market-Tracker-Spec-Sheet.pdf) · [full data sheet (PDF, 14 pages)](docs/data-sheet/ESP32-Market-Tracker-Data-Sheet.pdf) · [enclosure drawings](docs/drawings/enclosure/) · [wiring diagram](docs/drawings/wiring.svg) · [bill of materials](docs/bom.csv) · [all documentation](docs/README.md)
 
 | Home | Detail (1D chart) | Sector map |
 | --- | --- | --- |
