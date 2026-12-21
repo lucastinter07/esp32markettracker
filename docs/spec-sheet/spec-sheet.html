@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ESP32 Market Tracker: Spec Sheet</title>
+<!-- One-page spec sheet. Print to PDF (Letter, no margins, background graphics on):
+     chrome --headless --print-to-pdf=ESP32-Market-Tracker-Spec-Sheet.pdf --no-pdf-header-footer spec-sheet.html
+     Shares its numbers with README.md and the data sheet: change them in all three. -->
+<style>
+  @page { size: Letter; margin: 0; }
+  :root {
+    --ink: #1b1f23;
+    --muted: #5b6570;
+    --rule: #d0d5da;
+    --accent: #7d3238;
+    --accent-soft: #f4ecec;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 8.5in; height: 11in; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    font-size: 8.1pt;
+    line-height: 1.32;
+    padding: 0.42in 0.5in 0.36in;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: flex;
+    flex-direction: column;
+  }
+  /* ---- header ---- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 8pt;
+    border-bottom: 2.5pt solid var(--accent);
+  }
+  .kicker {
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 { font-size: 25pt; line-height: 1.05; font-weight: 700; letter-spacing: -0.01em; margin-top: 2pt; }
+  .tagline { font-size: 10.5pt; color: var(--muted); margin-top: 3pt; }
+  .head-right { text-align: right; }
+  .head-right img { height: 0.5in; display: block; margin: 0 0 5pt auto; }
+  .head-right .meta { font-size: 7.5pt; color: var(--muted); line-height: 1.45; }
+  .head-right .meta b { color: var(--ink); }
+
+  h2 {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 0.75pt solid var(--rule);
+    padding-bottom: 2.5pt;
+    margin-bottom: 5pt;
+  }
+  section { margin-top: 9pt; }
+
+  /* ---- hero ---- */
+  .hero { display: grid; grid-template-columns: 4.1in 1fr; gap: 0.22in; margin-top: 10pt; }
+  .hero-photo { width: 100%; height: 2.42in; object-fit: cover; object-position: 50% 62%; border-radius: 3pt; display: block; }
+  .overview p { margin-bottom: 6pt; }
+  .features { list-style: none; }
+  .features li {
+    position: relative;
+    padding-left: 11pt;
+    margin-bottom: 3pt;
+  }
+  .features li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 4pt;
+    width: 5pt; height: 5pt;
+    background: var(--accent);
+  }
+  .features b { font-weight: 650; }
+
+  /* ---- screens ---- */
+  .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.12in; }
+  .screens figure img { width: 100%; display: block; border: 0.75pt solid #9aa3ab; image-rendering: pixelated; }
+  .screens figcaption { font-size: 7.3pt; color: var(--muted); margin-top: 2.5pt; }
+  .screens figcaption b { color: var(--ink); font-weight: 650; }
+
+  /* ---- specs + right column ---- */
+  .lower { display: grid; grid-template-columns: 1fr 3.05in; gap: 0.24in; }
+  table.specs { width: 100%; border-collapse: collapse; }
+  table.specs th, table.specs td {
+    text-align: left;
+    vertical-align: top;
+    padding: 1.9pt 0;
+    border-bottom: 0.5pt solid var(--rule);
+  }
+  table.specs th { width: 1.12in; font-weight: 650; padding-right: 8pt; }
+  table.specs tr:last-child th, table.specs tr:last-child td { border-bottom: none; }
+
+  .perf { display: grid; grid-template-columns: 1fr 1fr; gap: 5pt; }
+  .tile { background: var(--accent-soft); border-left: 2.5pt solid var(--accent); padding: 3pt 6pt 3.5pt; }
+  .tile .num { font-size: 13.5pt; font-weight: 700; line-height: 1.1; color: var(--accent); }
+  .tile .num small { font-size: 8.5pt; font-weight: 650; }
+  .tile .lbl { font-size: 7.2pt; color: var(--ink); line-height: 1.3; margin-top: 1pt; }
+  .note { font-size: 6.8pt; color: var(--muted); font-style: italic; margin-top: 3pt; }
+  .diagram svg { width: 100%; display: block; }
+
+  footer {
+    margin-top: auto;
+    padding-top: 6pt;
+    border-top: 0.75pt solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    font-size: 7.2pt;
+    color: var(--muted);
+  }
+  footer b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="kicker">Product spec sheet</div>
+    <h1>ESP32 Market Tracker</h1>
+    <div class="tagline">A standalone desk terminal for live stock-market data on a 3.5" touchscreen</div>
+  </div>
+  <div class="head-right">
+    <img src="../assets/ieee-osu-logo-transparent.png" alt="IEEE Undergraduate Chapter at The Ohio State University">
+    <div class="meta">
+      <b>Lucas Tinter &amp; Brandon Fulk</b><br>
+      Firmware 12.0 · Rev 1.0 · December 2026
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <img class="hero-photo" src="../images/photos/hero-front.jpg" alt="The Market Tracker on a desk showing the Home screen">
+  <div class="overview">
+    <h2>Overview</h2>
+    <p>Prices, charts, sector moves and alerts from the US stock market, all on the desk. Built on an ESP32-S3, it runs on its own over Wi-Fi: no computer or phone app after setup.</p>
+    <ul class="features">
+      <li><b>Live watchlist:</b> 5 stocks and 2 index ETFs with price, change and an intraday sparkline</li>
+      <li><b>Charts:</b> 1H / 1D / 5D / 1M, a stats page and a compare-vs-S&amp;P 500 view</li>
+      <li><b>Sector heat map</b> of the 11 S&amp;P 500 sectors, sized by index weight</li>
+      <li><b>Alerts:</b> daily-move thresholds and price targets with sound and banner</li>
+      <li><b>Overnight clock</b> with the next open, the last session and upcoming earnings</li>
+      <li><b>Set up on the device:</b> Wi-Fi portal, watchlist editor, 16 settings, 5 color themes</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <h2>Screens</h2>
+  <div class="screens">
+    <figure><img src="../images/screens/03_detail_1d.png" alt="Detail screen with 1D chart"><figcaption><b>Detail:</b> 1D chart, price target, previous close</figcaption></figure>
+    <figure><img src="../images/screens/04_detail_vs_spy.png" alt="Compare vs SPY"><figcaption><b>VS SPY:</b> stock and S&amp;P 500 in % over the range</figcaption></figure>
+    <figure><img src="../images/screens/06_sectors.png" alt="Sector heat map"><figcaption><b>Sectors:</b> treemap colored by the day's move</figcaption></figure>
+    <figure><img src="../images/screens/07_clock.png" alt="Overnight clock"><figcaption><b>Overnight clock:</b> shown while the market is closed</figcaption></figure>
+  </div>
+  <p class="note">Screens rendered from the firmware's own drawing code with sample prices. Full details in the README and the data sheet.</p>
+</section>
+
+<section class="lower">
+  <div>
+    <h2>Specifications</h2>
+    <table class="specs">
+      <tr><th>Processor</th><td>ESP32-S3 dual-core LX7, 240 MHz (DevKitC-1 N8R8)</td></tr>
+      <tr><th>Memory</th><td>512 KB SRAM · 8 MB octal PSRAM · 8 MB flash</td></tr>
+      <tr><th>Display</th><td>3.5" IPS, 480 × 320, ST7365P; SPI 40 MHz, 16-bit color</td></tr>
+      <tr><th>Touch</th><td>Capacitive, GT911 controller over I²C</td></tr>
+      <tr><th>Controls</th><td>Touch + 4 tactile buttons (PREV, NEXT, SELECT, BACK)</td></tr>
+      <tr><th>Sound</th><td>Piezo buzzer, PWM-driven: alerts, chimes, clicks</td></tr>
+      <tr><th>Connectivity</th><td>Wi-Fi 802.11 b/g/n, 2.4 GHz; HTTPS, verified certificates</td></tr>
+      <tr><th>Data sources</th><td>Finnhub (quotes, stats, earnings), Twelve Data (history)</td></tr>
+      <tr><th>Tracked symbols</th><td>5 stocks + 2 index ETFs, 11 sector ETFs, SPY benchmark</td></tr>
+      <tr><th>Storage</th><td>LittleFS (charts, history) · NVS (settings, watchlist)</td></tr>
+      <tr><th>Power</th><td>5 V over USB-C</td></tr>
+      <tr><th>Enclosure</th><td>3D-printed PLA, M2 screws; buttons on the side</td></tr>
+      <tr><th>Firmware</th><td>C++, Arduino-ESP32 + FreeRTOS · 80 unit tests</td></tr>
+      <tr><th>Parts cost</th><td>$58.68 in purchased parts</td></tr>
+    </table>
+  </div>
+
+  <div>
+    <h2>Performance</h2>
+    <div class="perf">
+      <div class="tile"><div class="num">8–9 <small>s</small></div><div class="lbl">power-on to every price on screen</div></div>
+      <div class="tile"><div class="num">70 <small>ms</small></div><div class="lbl">full-screen repaint (library: 595 ms)</div></div>
+      <div class="tile"><div class="num">≤ 190 <small>ms</small></div><div class="lbl">screen switch, full redraw</div></div>
+      <div class="tile"><div class="num">9 <small>/ 60</small></div><div class="lbl">API calls per minute used, market open</div></div>
+      <div class="tile"><div class="num">11 <small>h</small></div><div class="lbl">soak test: 0 restarts, 0 errors, flat memory</div></div>
+      <div class="tile"><div class="num">0</div><div class="lbl">API calls for market hours: NYSE calendar on the device</div></div>
+    </div>
+
+    <section class="diagram">
+      <h2>How it works</h2>
+      <svg viewBox="0 0 300 132" font-family="Segoe UI, Arial, sans-serif" font-size="7.4">
+        <defs>
+          <marker id="ar" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5b6570"/></marker>
+        </defs>
+        <!-- cloud APIs -->
+        <rect x="2" y="4" width="72" height="34" rx="3" fill="#fff" stroke="#9aa3ab"/>
+        <text x="38" y="18" text-anchor="middle" font-weight="700">Finnhub</text>
+        <text x="38" y="30" text-anchor="middle" font-weight="700">Twelve Data</text>
+        <!-- core 0 -->
+        <rect x="100" y="4" width="92" height="34" rx="3" fill="#f4ecec" stroke="#7d3238"/>
+        <text x="146" y="17" text-anchor="middle" font-weight="700">Core 0: network task</text>
+        <text x="146" y="29" text-anchor="middle" fill="#5b6570">quotes, history, stats</text>
+        <!-- core 1 -->
+        <rect x="100" y="66" width="92" height="40" rx="3" fill="#f4ecec" stroke="#7d3238"/>
+        <text x="146" y="80" text-anchor="middle" font-weight="700">Core 1: main loop</text>
+        <text x="146" y="91" text-anchor="middle" fill="#5b6570">market data, screens,</text>
+        <text x="146" y="100" text-anchor="middle" fill="#5b6570">alerts, schedule</text>
+        <!-- display -->
+        <rect x="218" y="66" width="80" height="40" rx="3" fill="#fff" stroke="#9aa3ab"/>
+        <text x="258" y="83" text-anchor="middle" font-weight="700">Display</text>
+        <text x="258" y="95" text-anchor="middle" fill="#5b6570">SPI 40 MHz</text>
+        <!-- inputs -->
+        <rect x="2" y="66" width="72" height="40" rx="3" fill="#fff" stroke="#9aa3ab"/>
+        <text x="38" y="83" text-anchor="middle" font-weight="700">Touch + buttons</text>
+        <text x="38" y="95" text-anchor="middle" fill="#5b6570">one input queue</text>
+        <!-- storage -->
+        <rect x="218" y="4" width="80" height="34" rx="3" fill="#fff" stroke="#9aa3ab"/>
+        <text x="258" y="18" text-anchor="middle" font-weight="700">Flash</text>
+        <text x="258" y="29" text-anchor="middle" fill="#5b6570">LittleFS + NVS</text>
+        <!-- arrows -->
+        <line x1="76" y1="21" x2="98" y2="21" stroke="#5b6570" marker-end="url(#ar)"/>
+        <line x1="146" y1="40" x2="146" y2="64" stroke="#5b6570" marker-end="url(#ar)"/>
+        <text x="142" y="55" text-anchor="end" fill="#7d3238" font-size="6.8">FreeRTOS queue</text>
+        <line x1="76" y1="86" x2="98" y2="86" stroke="#5b6570" marker-end="url(#ar)"/>
+        <line x1="194" y1="86" x2="216" y2="86" stroke="#5b6570" marker-end="url(#ar)"/>
+        <line x1="190" y1="66" x2="220" y2="40" stroke="#5b6570" marker-end="url(#ar)"/>
+        <text x="2" y="122" fill="#5b6570" font-size="6.8">HTTPS over Wi-Fi, one reused connection; polling only while the market is open.</text>
+      </svg>
+    </section>
+  </div>
+</section>
+
+<footer>
+  <div>Designed and built by <b>Lucas Tinter &amp; Brandon Fulk</b> · IEEE Undergraduate Chapter at The Ohio State University</div>
+  <div>Rev 1.0 · 2026-12-20</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+Item,Part No.,Description,Unit Price ($),Quantity,Total Price ($),Source
+1,ESP32-S3-DevKitC-1-N8R8,"ESP32-S3 general-purpose development board, Wi-Fi 802.11 (8 MB flash, 8 MB PSRAM)",18.99,1,18.99,amazon.com
+2,DFR1092,"3.5"" IPS capacitive touch screen, 480x320 (DFRobot)",29.90,1,29.90,mouser.com
+3,PREC040SAAN-RC,"Connector header, through hole, 40 position, 0.100"" (2.54 mm)",0.49,2,0.98,digikey.com
+4,TS02-66-43-BK-160-LCR-D,"Tactile switch, 6 x 6 mm, 4.3 mm actuator height, 160 gf, black",0.10,4,0.40,mouser.com
+5,PS1440P02BT,"Piezo buzzer transducer, externally driven, 3 V, 4 kHz, 75 dB",0.92,1,0.92,digikey.com
+6,,Jumper cables,Supplied,,,
+7,,Perfboard (ground bus),Supplied,,,
+8,,USB-C extension cord,7.49,1,7.49,
+9,,3D-printed enclosure (PLA),Supplied,1,,
+10,,M2 x 8 mm screw,Supplied,12,,
+,,Total,,,58.68,

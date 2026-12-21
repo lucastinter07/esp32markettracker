@@ -7,3 +7,7 @@
 .env
 platformio-device-monitor-*.log
 logs/
+
+# video-only render kept by docs/video/make_demo_video.py for --audio-only
+docs/video/market-tracker-demo-silent.mp4
+__pycache__/

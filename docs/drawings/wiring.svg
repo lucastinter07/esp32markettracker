@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1000" viewBox="0 0 1040 1000" font-family="Helvetica, Arial, sans-serif">
+<rect width="1040" height="1000" fill="#ffffff"/>
+<rect x="620" y="60" width="260" height="700" rx="8" fill="#f4f6f7" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="750.0" y="84" font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">ESP32-S3-DevKitC-1</text>
+<text x="750.0" y="102" font-size="11" text-anchor="middle" fill="#566573">N8R8 · 8 MB flash · 8 MB PSRAM</text>
+<rect x="718.0" y="748" width="64" height="24" rx="3" fill="#d5d8dc" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="750.0" y="764" font-size="11" font-weight="bold" text-anchor="middle" fill="#17202a">USB-C</text>
+<rect x="60" y="73" width="240" height="412" rx="8" fill="#eaf2f8" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="180.0" y="97" font-size="15" font-weight="bold" text-anchor="middle" fill="#17202a">DFR1092 3.5" display</text>
+<text x="180.0" y="115" font-size="11" text-anchor="middle" fill="#566573">ST7365P (SPI) + GT911 touch (I²C)</text>
+<rect x="110" y="538" width="190" height="44" rx="8" fill="#fdfefe" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="205.0" y="565.0" font-size="13" text-anchor="middle" fill="#17202a">Button SELECT</text>
+<rect x="110" y="598" width="190" height="44" rx="8" fill="#fdfefe" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="205.0" y="625.0" font-size="13" text-anchor="middle" fill="#17202a">Button PREV</text>
+<rect x="110" y="658" width="190" height="44" rx="8" fill="#fdfefe" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="205.0" y="685.0" font-size="13" text-anchor="middle" fill="#17202a">Passive buzzer</text>
+<rect x="110" y="718" width="190" height="44" rx="8" fill="#fdfefe" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="205.0" y="745.0" font-size="13" text-anchor="middle" fill="#17202a">Button NEXT</text>
+<rect x="110" y="778" width="190" height="44" rx="8" fill="#fdfefe" stroke="#2c3e50" stroke-width="1.5"/>
+<text x="205.0" y="805.0" font-size="13" text-anchor="middle" fill="#17202a">Button BACK</text>
+<rect x="40" y="530" width="24" height="300" rx="3" fill="#f9e79f" stroke="#7d6608" stroke-width="1.5"/>
+<polyline points="300,143 590,143 590,130 620,130" fill="none" stroke="#d62728" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,169 576,169 576,208 620,208" fill="none" stroke="#e377c2" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,195 562,195 562,234 620,234" fill="none" stroke="#7f7f7f" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,221 548,221 548,312 620,312" fill="none" stroke="#8c564b" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,247 534,247 534,338 620,338" fill="none" stroke="#bcbd22" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,273 520,273 520,364 620,364" fill="none" stroke="#5d6d7e" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,299 506,299 506,416 620,416" fill="none" stroke="#2ca02c" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,325 492,325 492,494 620,494" fill="none" stroke="#17becf" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,351 478,351 478,520 620,520" fill="none" stroke="#16a085" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,377 464,377 464,546 620,546" fill="none" stroke="#1f77b4" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,403 450,403 450,572 620,572" fill="none" stroke="#e67e22" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,429 436,429 436,598 620,598" fill="none" stroke="#8e44ad" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,455 422,455 422,676 620,676" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,560 340,560 340,260 620,260" fill="none" stroke="#34495e" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,560 64,560" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,620 360,620 360,286 620,286" fill="none" stroke="#34495e" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,620 64,620" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,680 380,680 380,390 620,390" fill="none" stroke="#9a7d0a" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,680 64,680" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,740 400,740 400,624 620,624" fill="none" stroke="#34495e" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,740 64,740" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="300,800 330,800 330,860 940,860 940,572 880,572" fill="none" stroke="#34495e" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="110,800 64,800" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="52.0,900 980,900 980,130 880,130" fill="none" stroke="#222222" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="64" cy="560" r="3.5" fill="#222222"/>
+<circle cx="64" cy="620" r="3.5" fill="#222222"/>
+<circle cx="64" cy="680" r="3.5" fill="#222222"/>
+<circle cx="64" cy="740" r="3.5" fill="#222222"/>
+<circle cx="64" cy="800" r="3.5" fill="#222222"/>
+<line x1="52.0" y1="830" x2="52.0" y2="900" stroke="#222222" stroke-width="2.2"/>
+<rect x="615" y="125" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="134" font-size="11" font-weight="bold" fill="#17202a">3V3</text>
+<rect x="615" y="151" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="160" font-size="11" font-weight="normal" fill="#aab7b8">3V3</text>
+<rect x="615" y="177" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="186" font-size="11" font-weight="normal" fill="#aab7b8">RST</text>
+<rect x="615" y="203" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="212" font-size="11" font-weight="bold" fill="#17202a">GPIO4</text>
+<rect x="615" y="229" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="238" font-size="11" font-weight="bold" fill="#17202a">GPIO5</text>
+<rect x="615" y="255" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="264" font-size="11" font-weight="bold" fill="#17202a">GPIO6</text>
+<rect x="615" y="281" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="290" font-size="11" font-weight="bold" fill="#17202a">GPIO7</text>
+<rect x="615" y="307" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="316" font-size="11" font-weight="bold" fill="#17202a">GPIO15</text>
+<rect x="615" y="333" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="342" font-size="11" font-weight="bold" fill="#17202a">GPIO16</text>
+<rect x="615" y="359" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="368" font-size="11" font-weight="bold" fill="#17202a">GPIO17</text>
+<rect x="615" y="385" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="394" font-size="11" font-weight="bold" fill="#17202a">GPIO18</text>
+<rect x="615" y="411" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="420" font-size="11" font-weight="bold" fill="#17202a">GPIO8</text>
+<rect x="615" y="437" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="446" font-size="11" font-weight="normal" fill="#aab7b8">GPIO3</text>
+<rect x="615" y="463" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="472" font-size="11" font-weight="normal" fill="#aab7b8">GPIO46</text>
+<rect x="615" y="489" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="498" font-size="11" font-weight="bold" fill="#17202a">GPIO9</text>
+<rect x="615" y="515" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="524" font-size="11" font-weight="bold" fill="#17202a">GPIO10</text>
+<rect x="615" y="541" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="550" font-size="11" font-weight="bold" fill="#17202a">GPIO11</text>
+<rect x="615" y="567" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="576" font-size="11" font-weight="bold" fill="#17202a">GPIO12</text>
+<rect x="615" y="593" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="602" font-size="11" font-weight="bold" fill="#17202a">GPIO13</text>
+<rect x="615" y="619" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="628" font-size="11" font-weight="bold" fill="#17202a">GPIO14</text>
+<rect x="615" y="645" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="654" font-size="11" font-weight="normal" fill="#aab7b8">5V</text>
+<rect x="615" y="671" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="632" y="680" font-size="11" font-weight="bold" fill="#17202a">GND</text>
+<rect x="875" y="125" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="134" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">GND</text>
+<rect x="875" y="151" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="160" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">TX/43</text>
+<rect x="875" y="177" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="186" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">RX/44</text>
+<rect x="875" y="203" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="212" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO1</text>
+<rect x="875" y="229" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="238" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO2</text>
+<rect x="875" y="255" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="264" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO42</text>
+<rect x="875" y="281" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="290" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO41</text>
+<rect x="875" y="307" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="316" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO40</text>
+<rect x="875" y="333" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="342" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO39</text>
+<rect x="875" y="359" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="368" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO38</text>
+<rect x="875" y="385" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="394" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO37</text>
+<rect x="875" y="411" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="420" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO36</text>
+<rect x="875" y="437" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="446" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO35</text>
+<rect x="875" y="463" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="472" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO0</text>
+<rect x="875" y="489" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="498" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO45</text>
+<rect x="875" y="515" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="524" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO48</text>
+<rect x="875" y="541" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="550" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO47</text>
+<rect x="875" y="567" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="576" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">GPIO21</text>
+<rect x="875" y="593" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="602" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO20</text>
+<rect x="875" y="619" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="628" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GPIO19</text>
+<rect x="875" y="645" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="654" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GND</text>
+<rect x="875" y="671" width="10" height="10" fill="#ffffff" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="868" y="680" font-size="11" font-weight="normal" text-anchor="end" fill="#aab7b8">GND</text>
+<rect x="295" y="138" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="147" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">VCC</text>
+<rect x="295" y="164" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="173" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">TOUCH INT</text>
+<rect x="295" y="190" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="199" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">TOUCH RST</text>
+<rect x="295" y="216" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="225" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">LCD DC</text>
+<rect x="295" y="242" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="251" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">LCD BL</text>
+<rect x="295" y="268" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="277" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">LCD RST</text>
+<rect x="295" y="294" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="303" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">TOUCH SDA</text>
+<rect x="295" y="320" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="329" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">TOUCH SCL</text>
+<rect x="295" y="346" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="355" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">LCD CS</text>
+<rect x="295" y="372" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="381" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">MOSI</text>
+<rect x="295" y="398" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="407" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">SCK</text>
+<rect x="295" y="424" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="433" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">MISO</text>
+<rect x="295" y="450" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="288" y="459" font-size="11" font-weight="bold" text-anchor="end" fill="#17202a">GND</text>
+<rect x="295" y="555" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="105" y="555" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="295" y="615" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="105" y="615" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="295" y="675" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="105" y="675" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="295" y="735" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="105" y="735" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="295" y="795" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<rect x="105" y="795" width="10" height="10" fill="#2c3e50" stroke="#2c3e50" stroke-width="1.2"/>
+<text x="52.0" y="508" font-size="11" font-weight="bold" text-anchor="middle" fill="#7d6608">GND BUS</text>
+<text x="52.0" y="521" font-size="10" font-weight="normal" text-anchor="middle" fill="#7d6608">(perfboard)</text>
+<text x="40" y="30" font-size="20" font-weight="bold" text-anchor="start" fill="#17202a">ESP32 Market Tracker: wiring</text>
+<text x="40" y="932" font-size="11" font-weight="normal" text-anchor="start" fill="#424949">Buttons are active-low: one leg to the GPIO, the other to the GND bus; the ESP32's internal pull-ups are used (no resistors).</text>
+<text x="40" y="948" font-size="11" font-weight="normal" text-anchor="start" fill="#424949">Passive buzzer driven with LEDC PWM (tone()). All peripheral grounds join on the perfboard bus, wired to one ESP32 GND pin;</text>
+<text x="40" y="964" font-size="11" font-weight="normal" text-anchor="start" fill="#424949">the display has its own GND pin. The display is wired pin-by-pin (not the GDI ribbon). Pin numbers as in include/config.h.</text>
+<text x="1000" y="30" font-size="11" font-weight="normal" text-anchor="end" fill="#566573">Rev 1.0 · 2026-12-20 · Lucas Tinter &amp; Brandon Fulk</text>
+</svg>
