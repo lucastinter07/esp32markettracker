@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ESP32 Market Tracker: Data Sheet</title>
+<!-- Full data sheet. Every .page is one Letter sheet. Print to PDF:
+     chrome --headless --no-pdf-header-footer --virtual-time-budget=3000 --print-to-pdf=ESP32-Market-Tracker-Data-Sheet.pdf data-sheet.html
+     Shares its numbers with README.md and the spec sheet: change them in all three. -->
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --ink: #1b1f23; --muted: #5b6570; --rule: #d0d5da; --accent: #7d3238; --tint: #f4ecec; --code: #f6f7f8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 8.7pt; line-height: 1.4;
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+  .page { width: 8.5in; height: 11in; padding: 0.45in 0.6in 0.4in; display: flex; flex-direction: column; page-break-after: always; overflow: hidden; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .run { display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--muted); }
+  .run.top { border-bottom: 1.5pt solid var(--accent); padding-bottom: 4pt; margin-bottom: 12pt; }
+  .run.top b { color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+  .run.bottom { border-top: 0.75pt solid var(--rule); padding-top: 5pt; margin-top: auto; }
+  main { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+  h1 { font-size: 26pt; line-height: 1.05; letter-spacing: -0.01em; }
+  h2 { font-size: 15pt; color: var(--ink); margin-bottom: 6pt; }
+  h2 .num { color: var(--accent); margin-right: 6pt; }
+  h3 { font-size: 8pt; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--accent);
+       border-bottom: 0.75pt solid var(--rule); padding-bottom: 2.5pt; margin: 11pt 0 5pt; }
+  p { margin-bottom: 5pt; }
+  .lead { font-size: 9.6pt; color: #333a41; margin-bottom: 8pt; }
+  .muted { color: var(--muted); }
+  .small { font-size: 7.4pt; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 4pt; }
+  th, td { text-align: left; vertical-align: top; padding: 2.4pt 6pt 2.4pt 0; border-bottom: 0.5pt solid var(--rule); }
+  thead th { font-size: 7.3pt; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); border-bottom: 1pt solid var(--ink); }
+  tbody th { font-weight: 650; }
+  td.r, th.r { text-align: right; }
+  tr.total td { font-weight: 700; border-top: 1pt solid var(--ink); border-bottom: none; }
+  code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.9pt; }
+  pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.3pt; line-height: 1.35; background: var(--code);
+        border-left: 2.5pt solid var(--accent); padding: 5pt 7pt; margin: 4pt 0 6pt; white-space: pre; overflow: hidden; }
+  pre .c { color: #6a737d; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.22in; }
+  .shots { row-gap: 0.14in; }
+  .shots figure img.px { width: 3.15in; display: block; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.15in; }
+  figure { margin: 4pt 0 6pt; }
+  figure img { width: 100%; display: block; }
+  figure img.px { image-rendering: pixelated; border: 0.75pt solid #9aa3ab; }
+  figcaption { font-size: 7.3pt; color: var(--muted); margin-top: 2.5pt; }
+  figcaption b { color: var(--ink); }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5pt; margin: 4pt 0 6pt; }
+  .tile { background: var(--tint); border-left: 2.5pt solid var(--accent); padding: 4pt 7pt 5pt; }
+  .tile .n { font-size: 15pt; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .tile .n small { font-size: 8.5pt; }
+  .tile .l { font-size: 7.3pt; line-height: 1.3; }
+  ul.dots { list-style: none; margin-bottom: 5pt; }
+  ul.dots li { position: relative; padding-left: 10pt; margin-bottom: 2.5pt; }
+  ul.dots li::before { content: ""; position: absolute; left: 0; top: 4pt; width: 4.5pt; height: 4.5pt; background: var(--accent); }
+  .note { background: var(--tint); padding: 5pt 8pt; font-size: 7.8pt; margin: 4pt 0 6pt; }
+  .note b { color: var(--accent); }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+  .toc td { padding: 2.2pt 0; }
+  .toc td.r { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1: cover -->
+<div class="page">
+  <div class="run top"><b>Data sheet</b><span>Firmware 12.0 · Rev 1.0</span></div>
+  <main>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+      <div>
+        <div style="font-size:8pt; font-weight:700; letter-spacing:0.14em; color:var(--accent); text-transform:uppercase;">Data sheet</div>
+        <h1 style="margin-top:3pt;">ESP32 Market Tracker</h1>
+        <div class="lead" style="margin-top:4pt;">Standalone desk terminal for live US stock-market data on a 3.5" touchscreen</div>
+      </div>
+      <img src="../assets/ieee-osu-logo-transparent.png" style="height:0.52in;" alt="IEEE Undergraduate Chapter at The Ohio State University">
+    </div>
+    <figure style="margin-top:6pt;"><img src="../images/photos/hero-front.jpg" style="height:3.3in; object-fit:cover; object-position:50% 60%; border-radius:3pt;" alt="The device on a desk"></figure>
+
+    <div class="cols" style="margin-top:4pt;">
+      <div>
+        <h3 style="margin-top:2pt;">Description</h3>
+        <p>The ESP32 Market Tracker shows prices, charts, sector moves and alerts for a watchlist of five stocks and two index ETFs. It runs on an ESP32-S3 with a 480 × 320 IPS touchscreen, connects over Wi-Fi and needs no computer or phone app after setup.</p>
+        <p>Live quotes come from the Finnhub free tier. The candle endpoint is paid-only, so every chart is built on the device from stored quotes, and gaps are filled from Twelve Data. Market hours, holidays and early closes are computed locally.</p>
+        <h3>Features</h3>
+        <ul class="dots">
+          <li>5 stocks + 2 index ETFs, 1H / 1D / 5D / 1M charts, stats page, compare vs S&amp;P 500</li>
+          <li>Sector heat map of the 11 S&amp;P 500 sectors (treemap or grid)</li>
+          <li>Daily-move alerts and one-shot price targets with buzzer and banner</li>
+          <li>Overnight clock, open/close chimes, night dimming</li>
+          <li>Wi-Fi captive portal, on-device watchlist editor, 16 settings, 5 themes</li>
+          <li>Two-core firmware: network task and UI linked only by FreeRTOS queues</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Contents</h3>
+        <table class="toc">
+          <tr><td>1&nbsp;&nbsp;Specifications</td><td class="r">2</td></tr>
+          <tr><td>2&nbsp;&nbsp;Hardware: bill of materials and pinout</td><td class="r">3</td></tr>
+          <tr><td>3&nbsp;&nbsp;Wiring</td><td class="r">4</td></tr>
+          <tr><td>4&nbsp;&nbsp;Mechanical: enclosure</td><td class="r">5</td></tr>
+          <tr><td>5&nbsp;&nbsp;Firmware architecture</td><td class="r">8</td></tr>
+          <tr><td>6&nbsp;&nbsp;Data and network</td><td class="r">9</td></tr>
+          <tr><td>7&nbsp;&nbsp;Display subsystem</td><td class="r">10</td></tr>
+          <tr><td>8&nbsp;&nbsp;Screens and controls</td><td class="r">11</td></tr>
+          <tr><td>9&nbsp;&nbsp;Settings, alerts and storage</td><td class="r">13</td></tr>
+          <tr><td>10&nbsp;Performance, reliability and testing</td><td class="r">14</td></tr>
+        </table>
+        <h3>Document</h3>
+        <table>
+          <tr><th>Authors</th><td>Lucas Tinter &amp; Brandon Fulk</td></tr>
+          <tr><th>Firmware</th><td>12.0 (code complete for v1)</td></tr>
+          <tr><th>Revision</th><td>1.0, December 2026</td></tr>
+          <tr><th>Companion</th><td>Spec sheet, README, demo video</td></tr>
+        </table>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 2: specifications -->
+<div class="page">
+  <div class="run top"><b>1 · Specifications</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">1</span>Specifications</h2>
+    <h3 style="margin-top:2pt;">System</h3>
+    <table>
+      <thead><tr><th style="width:1.5in">Parameter</th><th>Value</th><th style="width:1.9in">Notes</th></tr></thead>
+      <tbody>
+        <tr><th>Microcontroller</th><td>ESP32-S3, dual-core Xtensa LX7 at 240 MHz</td><td>ESP32-S3-DevKitC-1 N8R8</td></tr>
+        <tr><th>Memory</th><td>512 KB SRAM, 8 MB octal PSRAM, 8 MB flash</td><td>PSRAM on (<code>qio_opi</code>)</td></tr>
+        <tr><th>Flash layout</th><td>2 × 3.2 MB app slots, 1.5 MB LittleFS, 20 KB NVS</td><td><code>default_8MB.csv</code></td></tr>
+        <tr><th>Firmware size</th><td>34.9 % of the app slot; static RAM 36.1 %</td><td>Firmware 12.0</td></tr>
+        <tr><th>Display</th><td>3.5" IPS, 480 × 320, landscape, ST7365P driver</td><td>DFRobot DFR1092</td></tr>
+        <tr><th>Display bus</th><td>SPI at 40 MHz, 16-bit RGB565</td><td>Custom fast path, §7</td></tr>
+        <tr><th>Touch</th><td>Capacitive, GT911 over I²C (0x5D), polled every 20 ms</td><td>Single touch, taps</td></tr>
+        <tr><th>Buttons</th><td>4 tactile (PREV, NEXT, SELECT, BACK), active-low</td><td>25 ms debounce; BACK held 2 s = Settings</td></tr>
+        <tr><th>Sound</th><td>Passive piezo, 4 kHz resonance, LEDC PWM</td><td>Clicks, alerts, chimes</td></tr>
+        <tr><th>Backlight</th><td>PWM, 100 % to 20 % in steps, perceptual curve</td><td>Night dimming to 50 %</td></tr>
+        <tr><th>Connectivity</th><td>Wi-Fi 802.11 b/g/n, 2.4 GHz, WPA2</td><td>Captive-portal setup</td></tr>
+        <tr><th>Power</th><td>5 V over USB-C (power, flashing and serial log)</td><td>Unplug to turn off</td></tr>
+        <tr><th>Enclosure</th><td>3D-printed PLA, 125.0 × 64.5 × 85.7 mm (W × H × D)</td><td>12 × M2 × 8 mm screws</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Data and behavior</h3>
+    <table>
+      <thead><tr><th style="width:1.5in">Parameter</th><th>Value</th><th style="width:1.9in">Notes</th></tr></thead>
+      <tbody>
+        <tr><th>Tracked symbols</th><td>5 stocks + 2 index ETFs (SPY, QQQ, DIA or IWM), 11 sector ETFs, SPY benchmark</td><td>Default stocks NVDA AMD INTC VRT AAPL</td></tr>
+        <tr><th>Quote refresh</th><td>Every symbol every 60 s while the market is open</td><td>Round-robin, one call ~ every 2 s</td></tr>
+        <tr><th>Sector refresh</th><td>Every 300 s while open</td><td>Interleaved with stock quotes</td></tr>
+        <tr><th>API use</th><td>~9 of 60 Finnhub calls/min while open; 0 when closed</td><td>Soak: ~515 calls/hour</td></tr>
+        <tr><th>Stale threshold</th><td>No update for 180 s while open → price dimmed, "DELAYED"</td><td>3 × refresh</td></tr>
+        <tr><th>Chart storage</th><td>390 intraday points per symbol (one per minute of the session)</td><td>Saved to flash every 5 min</td></tr>
+        <tr><th>History</th><td>23 daily closes + 70 thirty-minute bars per stock</td><td>Twelve Data, once per session</td></tr>
+        <tr><th>Company stats</th><td>52-week range, P/E, market cap: weekly; name: monthly; earnings: weekly</td><td>P/E and cap follow the live price</td></tr>
+        <tr><th>Market calendar</th><td>NYSE regular hours, holidays (incl. Good Friday), early closes, DST</td><td>Computed on the device</td></tr>
+        <tr><th>Auto cycle</th><td>Home 30 s → each stock 20 s → sector map (fast 15/10 s, slow 60/30 s)</td><td>Any input pins the screen</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Performance (measured on the device)</h3>
+    <div class="tiles">
+      <div class="tile"><div class="n">8–9 <small>s</small></div><div class="l">power-on to every price on screen</div></div>
+      <div class="tile"><div class="n">70 <small>ms</small></div><div class="l">full-screen repaint (library: 595 ms)</div></div>
+      <div class="tile"><div class="n">≤ 190 <small>ms</small></div><div class="l">full redraw of Home / Detail</div></div>
+      <div class="tile"><div class="n">108–127 <small>ms</small></div><div class="l">tab switch on the Detail screen</div></div>
+      <div class="tile"><div class="n">11 <small>h</small></div><div class="l">soak: 0 restarts, 0 Wi-Fi drops, 0 errors</div></div>
+      <div class="tile"><div class="n">~134 <small>KB</small></div><div class="l">free internal RAM, flat over the soak</div></div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 3: BOM + pinout -->
+<div class="page">
+  <div class="run top"><b>2 · Hardware</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">2</span>Hardware</h2>
+    <p class="lead">Development board and modules only: no custom PCB. The display, buttons and buzzer are wired point to point, and the grounds of the small parts meet on a perfboard bus.</p>
+    <h3 style="margin-top:2pt;">Bill of materials</h3>
+    <table>
+      <thead><tr><th>#</th><th>Part no.</th><th>Description</th><th class="r">Unit $</th><th class="r">Qty</th><th class="r">Total $</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td class="mono">ESP32-S3-DevKitC-1-N8R8</td><td>ESP32-S3 development board, Wi-Fi, 8 MB flash, 8 MB PSRAM</td><td class="r">18.99</td><td class="r">1</td><td class="r">18.99</td><td>Amazon</td></tr>
+        <tr><td>2</td><td class="mono">DFR1092</td><td>3.5" IPS capacitive touch screen, 480 × 320 (DFRobot)</td><td class="r">29.90</td><td class="r">1</td><td class="r">29.90</td><td>Mouser</td></tr>
+        <tr><td>3</td><td class="mono">PREC040SAAN-RC</td><td>Header, through hole, 40 position, 2.54 mm</td><td class="r">0.49</td><td class="r">2</td><td class="r">0.98</td><td>Digi-Key</td></tr>
+        <tr><td>4</td><td class="mono">TS02-66-43-BK-160-LCR-D</td><td>Tactile switch, 6 × 6 mm, 4.3 mm actuator, 160 gf</td><td class="r">0.10</td><td class="r">4</td><td class="r">0.40</td><td>Mouser</td></tr>
+        <tr><td>5</td><td class="mono">PS1440P02BT</td><td>Piezo buzzer, externally driven, 3 V, 4 kHz, 75 dB</td><td class="r">0.92</td><td class="r">1</td><td class="r">0.92</td><td>Digi-Key</td></tr>
+        <tr><td>6</td><td></td><td>Jumper cables</td><td class="r" colspan="3">supplied</td><td></td></tr>
+        <tr><td>7</td><td></td><td>Perfboard (ground bus)</td><td class="r" colspan="3">supplied</td><td></td></tr>
+        <tr><td>8</td><td></td><td>USB-C extension cord</td><td class="r">7.49</td><td class="r">1</td><td class="r">7.49</td><td></td></tr>
+        <tr><td>9</td><td></td><td>3D-printed enclosure, PLA (3 parts)</td><td class="r" colspan="3">supplied</td><td></td></tr>
+        <tr><td>10</td><td></td><td>Screw, M2 × 8 mm</td><td class="r">–</td><td class="r">12</td><td class="r">supplied</td><td></td></tr>
+        <tr class="total"><td></td><td></td><td>Total, purchased parts</td><td></td><td></td><td class="r">58.68</td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h3>Pin assignments</h3>
+    <div class="cols">
+      <table>
+        <thead><tr><th>Signal</th><th class="r">GPIO</th><th>Bus / mode</th></tr></thead>
+        <tbody>
+          <tr><th>Display SCK</th><td class="r">12</td><td>SPI2 (FSPI) clock, 40 MHz</td></tr>
+          <tr><th>Display MOSI</th><td class="r">11</td><td>SPI data out</td></tr>
+          <tr><th>Display MISO</th><td class="r">13</td><td>SPI data in</td></tr>
+          <tr><th>Display CS</th><td class="r">10</td><td>Chip select</td></tr>
+          <tr><th>Display DC</th><td class="r">15</td><td>Command / data</td></tr>
+          <tr><th>Display RST</th><td class="r">17</td><td>Reset</td></tr>
+          <tr><th>Backlight</th><td class="r">16</td><td>LEDC channel 2 PWM</td></tr>
+          <tr><th>Display VCC / GND</th><td class="r">3V3 / GND</td><td>Own GND pin</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead><tr><th>Signal</th><th class="r">GPIO</th><th>Bus / mode</th></tr></thead>
+        <tbody>
+          <tr><th>Touch SDA</th><td class="r">8</td><td>I²C data, GT911 at 0x5D</td></tr>
+          <tr><th>Touch SCL</th><td class="r">9</td><td>I²C clock</td></tr>
+          <tr><th>Touch INT</th><td class="r">4</td><td>Address select at reset</td></tr>
+          <tr><th>Touch RST</th><td class="r">5</td><td>Reset (done by the firmware)</td></tr>
+          <tr><th>Button PREV</th><td class="r">7</td><td>Input, internal pull-up</td></tr>
+          <tr><th>Button NEXT</th><td class="r">14</td><td>Input, internal pull-up</td></tr>
+          <tr><th>Button SELECT</th><td class="r">6</td><td>Input, internal pull-up</td></tr>
+          <tr><th>Button BACK</th><td class="r">21</td><td>Input, internal pull-up</td></tr>
+          <tr><th>Buzzer</th><td class="r">18</td><td>LEDC channel 0 PWM (<code>tone()</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note"><b>Pins left free on purpose:</b> GPIO 0, 3, 45 and 46 (strapping pins), 19 and 20 (native USB), 26–37 (flash and octal PSRAM on the N8R8), 43 and 44 (UART0). All assignments live in <code>include/config.h</code>.</div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 4: wiring -->
+<div class="page">
+  <div class="run top"><b>3 · Wiring</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">3</span>Wiring</h2>
+    <p class="lead">Every pin in the diagram comes from the same wire list as the firmware's pin table, generated by <code>docs/drawings/make_wiring.py</code> (also as an editable draw.io file).</p>
+    <figure><img src="../drawings/wiring.svg" alt="Wiring diagram"></figure>
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:2pt;">Grounds and power</h3>
+        <p>The board is powered over USB-C at 5 V; its regulator supplies 3V3 to the display. Two ESP32 GND pins are used: one for the display alone, one for a perfboard bus that collects the ground leg of every button and of the buzzer. Keeping the display's ground separate keeps the 40 MHz SPI return path short.</p>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Inputs and buzzer</h3>
+        <p>Buttons connect the GPIO to ground when pressed and rely on the ESP32's internal pull-ups, so no resistors are needed. The passive piezo is driven directly from GPIO 18 with a square wave from the LEDC peripheral. The touch controller is reset by the firmware (RST and INT sequenced per the GT911 datasheet) to fix its I²C address at 0x5D.</p>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 5: mechanical overview -->
+<div class="page">
+  <div class="run top"><b>4 · Mechanical</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">4</span>Mechanical: enclosure</h2>
+    <p class="lead">Three 3D-printed PLA parts: a front plate that frames the display, a primary shell with the button openings, and a rear plate. They are held together with 12 M2 × 8 mm screws. Drawings are in inches (third-angle projection); millimetres are given below.</p>
+    <figure><img src="../drawings/enclosure/png/case-assembly.png" alt="Case assembly drawing"><figcaption><b>Drawing 1: case assembly.</b> Overall 4.921 × 2.539 × 3.374 in. Source: <code>docs/drawings/enclosure/case-assembly.pdf</code>.</figcaption></figure>
+    <div class="cols">
+      <table>
+        <thead><tr><th>Dimension</th><th class="r">in</th><th class="r">mm</th></tr></thead>
+        <tbody>
+          <tr><th>Width</th><td class="r">4.921</td><td class="r">125.0</td></tr>
+          <tr><th>Height</th><td class="r">2.539</td><td class="r">64.5</td></tr>
+          <tr><th>Depth (front plate + shell + rear plate)</th><td class="r">3.374</td><td class="r">85.7</td></tr>
+          <tr><th>Display window</th><td class="r">3.346 × 2.224</td><td class="r">85.0 × 56.5</td></tr>
+          <tr><th>Corner radius</th><td class="r">0.197</td><td class="r">5.0</td></tr>
+        </tbody>
+      </table>
+      <figure style="margin-top:0;"><img src="../images/photos/crop-side-buttons.jpg" style="height:1.55in; object-fit:cover; border-radius:2pt;" alt="Side view with the buttons"><figcaption>The four button openings on the right side of the shell: PREV, NEXT and SELECT grouped, BACK set apart.</figcaption></figure>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 6: front + rear plate -->
+<div class="page">
+  <div class="run top"><b>4 · Mechanical</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <figure style="margin-top:0;"><img src="../drawings/enclosure/png/front-plate.png" style="height:3.95in; object-fit:contain;" alt="Front plate drawing"><figcaption><b>Drawing 2: front plate.</b> 4.921 × 2.539 in, 0.217 in (5.5 mm) thick; display window 3.346 × 2.224 in (85.0 × 56.5 mm), offset 0.787 in (20.0 mm) from the left edge; four Ø0.079 in (2.0 mm) screw clearance holes.</figcaption></figure>
+    <figure><img src="../drawings/enclosure/png/rear-plate.png" style="height:3.95in; object-fit:contain;" alt="Rear plate drawing"><figcaption><b>Drawing 3: rear plate.</b> 0.157 in (4.0 mm) thick, recessed panel, four corner screw holes. A bracket on the inside holds the USB-C extension cord in place: 1.102 in (28.0 mm) deep, with a 0.433 in (11.0 mm) channel between 0.591 in (15.0 mm) walls.</figcaption></figure>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 7: shell -->
+<div class="page">
+  <div class="run top"><b>4 · Mechanical</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <figure style="margin-top:0;"><img src="../drawings/enclosure/png/primary-shell.png" style="height:4.4in; object-fit:contain;" alt="Primary shell drawing"><figcaption><b>Drawing 4: primary shell.</b> 3.000 in (76.2 mm) deep. Corner bosses take the plate screws in Ø0.071 in (1.8 mm) pilot holes; two Ø0.157 in (4.0 mm) standoffs with Ø0.071 in holes sit on the floor. The side carries four 0.256 in (6.5 mm) square openings for the 6 × 6 mm switches.</figcaption></figure>
+    <h3>Feature summary</h3>
+    <table>
+      <thead><tr><th>Feature</th><th class="r">in</th><th class="r">mm</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><th>Plate screw clearance</th><td class="r">Ø0.079</td><td class="r">Ø2.0</td><td>M2 screw passes through the plates</td></tr>
+        <tr><th>Shell pilot holes</th><td class="r">Ø0.071</td><td class="r">Ø1.8</td><td>M2 screws thread directly into PLA</td></tr>
+        <tr><th>Standoffs</th><td class="r">Ø0.157</td><td class="r">Ø4.0</td><td>Internal mounting, M2</td></tr>
+        <tr><th>Button openings</th><td class="r">0.256 sq.</td><td class="r">6.5 sq.</td><td>6 × 6 mm tactile switches, 0.118 in (3.0 mm) apart</td></tr>
+        <tr><th>Front plate thickness</th><td class="r">0.217</td><td class="r">5.5</td><td>Frames and retains the display</td></tr>
+        <tr><th>Rear plate thickness</th><td class="r">0.157</td><td class="r">4.0</td><td>Closes the back</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>Assembly:</b> the display sits in the front plate's window; the plates screw to the shell's corner bosses (M2 × 8 mm into Ø1.8 mm pilots). The board is reached for flashing through the USB-C extension cord.</div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 8: firmware architecture -->
+<div class="page">
+  <div class="run top"><b>5 · Firmware architecture</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">5</span>Firmware architecture</h2>
+    <p class="lead">C++ on Arduino-ESP32 2.0.17 (FreeRTOS underneath), built with PlatformIO. The network and the UI run on separate cores and never share data structures: everything crosses between them through queues, so market data needs no locks and the screen never waits on the network.</p>
+    <svg viewBox="0 0 520 190" style="width:100%; display:block; margin:2pt 0 4pt;" font-size="8.5">
+      <defs><marker id="a1" viewBox="0 0 6 6" refX="5.5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5b6570"/></marker></defs>
+      <rect x="2" y="8" width="96" height="58" rx="3" fill="#fff" stroke="#9aa3ab"/>
+      <text x="50" y="27" text-anchor="middle" font-weight="700">Finnhub</text><text x="50" y="40" text-anchor="middle" fill="#5b6570">quote · metric</text><text x="50" y="51" text-anchor="middle" fill="#5b6570">profile · earnings</text>
+      <rect x="2" y="78" width="96" height="40" rx="3" fill="#fff" stroke="#9aa3ab"/>
+      <text x="50" y="96" text-anchor="middle" font-weight="700">Twelve Data</text><text x="50" y="108" text-anchor="middle" fill="#5b6570">history · gap fill</text>
+      <rect x="128" y="8" width="130" height="110" rx="4" fill="#f4ecec" stroke="#7d3238"/>
+      <text x="193" y="25" text-anchor="middle" font-weight="700">Core 0 · quote task</text>
+      <text x="193" y="41" text-anchor="middle" fill="#5b6570">round-robin quotes</text>
+      <text x="193" y="53" text-anchor="middle" fill="#5b6570">sector pass, downloads</text>
+      <text x="193" y="65" text-anchor="middle" fill="#5b6570">one reused TLS socket</text>
+      <text x="193" y="77" text-anchor="middle" fill="#5b6570">per API</text>
+      <text x="193" y="97" text-anchor="middle" fill="#7d3238">watchdog: 180 s per step</text>
+      <rect x="290" y="8" width="104" height="110" rx="4" fill="#fff" stroke="#9aa3ab"/>
+      <text x="342" y="25" text-anchor="middle" font-weight="700">Queues</text>
+      <text x="342" y="43" text-anchor="middle" class="mono" fill="#5b6570">quote / sector</text>
+      <text x="342" y="56" text-anchor="middle" fill="#5b6570">history (2)</text>
+      <text x="342" y="69" text-anchor="middle" fill="#5b6570">gap fill</text>
+      <text x="342" y="82" text-anchor="middle" fill="#5b6570">ticker lookup (1)</text>
+      <text x="342" y="100" text-anchor="middle" fill="#5b6570">messages carry a</text><text x="342" y="111" text-anchor="middle" fill="#5b6570">slot generation</text>
+      <rect x="420" y="8" width="98" height="176" rx="4" fill="#f4ecec" stroke="#7d3238"/>
+      <text x="469" y="25" text-anchor="middle" font-weight="700">Core 1 · loop()</text>
+      <text x="469" y="43" text-anchor="middle" fill="#5b6570">apply messages</text>
+      <text x="469" y="56" text-anchor="middle" fill="#5b6570">market data</text>
+      <text x="469" y="69" text-anchor="middle" fill="#5b6570">screen manager</text>
+      <text x="469" y="82" text-anchor="middle" fill="#5b6570">alerts, schedule</text>
+      <text x="469" y="95" text-anchor="middle" fill="#5b6570">storage saves</text>
+      <text x="469" y="108" text-anchor="middle" fill="#5b6570">health, perf logs</text>
+      <text x="469" y="126" text-anchor="middle" fill="#7d3238">loop watchdog 15 s</text>
+      <rect x="128" y="140" width="130" height="44" rx="3" fill="#fff" stroke="#9aa3ab"/>
+      <text x="193" y="158" text-anchor="middle" font-weight="700">Buttons + touch</text><text x="193" y="171" text-anchor="middle" fill="#5b6570">→ one InputEvent queue</text>
+      <rect x="290" y="140" width="104" height="44" rx="3" fill="#fff" stroke="#9aa3ab"/>
+      <text x="342" y="158" text-anchor="middle" font-weight="700">Display</text><text x="342" y="171" text-anchor="middle" fill="#5b6570">SPI 40 MHz, 16-bit</text>
+      <line x1="100" y1="37" x2="126" y2="37" stroke="#5b6570" marker-end="url(#a1)"/>
+      <line x1="100" y1="98" x2="126" y2="98" stroke="#5b6570" marker-end="url(#a1)"/>
+      <line x1="260" y1="63" x2="288" y2="63" stroke="#5b6570" marker-end="url(#a1)"/>
+      <line x1="396" y1="63" x2="418" y2="63" stroke="#5b6570" marker-end="url(#a1)"/>
+      <line x1="260" y1="162" x2="418" y2="162" stroke="#5b6570" marker-end="url(#a1)"/>
+      <line x1="418" y1="172" x2="396" y2="172" stroke="#5b6570" marker-end="url(#a1)"/>
+    </svg>
+
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:2pt;">Module map (<code>src/</code>)</h3>
+        <table class="small">
+          <tbody>
+            <tr><th class="mono">app/</th><td>screen state machine (10 modes), input queue, price alerts, schedule (chimes, night dimming), health and perf logs</td></tr>
+            <tr><th class="mono">hal/</th><td>display + touch (fast path), buttons, buzzer, backlight</td></tr>
+            <tr><th class="mono">net/</th><td>Wi-Fi manager + captive portal, SNTP time, Finnhub / Twelve Data client</td></tr>
+            <tr><th class="mono">data/</th><td>market data, sectors, settings, watchlist, price targets, demo feed</td></tr>
+            <tr><th class="mono">storage/</th><td>LittleFS files for charts, history, stats, profiles, earnings, sectors</td></tr>
+            <tr><th class="mono">ui/</th><td>every screen, the chart renderer, palette, 6 × 8 font, drawing helpers</td></tr>
+            <tr><th class="mono">lib/market_core</th><td>hardware-free logic (calendar, parsers, chart math, alerts, treemap) with 80 unit tests</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Boot sequence</h3>
+        <table class="small">
+          <tbody>
+            <tr><th>1</th><td>Time zone, settings, display, watchlist, market data, targets and alert flags</td></tr>
+            <tr><th>2</th><td>Restore charts, history and stats from flash (a mid-session boot keeps today's chart)</td></tr>
+            <tr><th>3</th><td>Splash; Wi-Fi connect, retried every 4 s for 20 s, else the setup hotspot</td></tr>
+            <tr><th>4</th><td>SNTP clock; the quote task starts on core 0</td></tr>
+            <tr><th>5</th><td>Boot pass: one quote for each of the 7 symbols, 250 ms apart, then SPY</td></tr>
+            <tr><th>6</th><td>All prices in: splash hands over to Home (8–9 s after power-on)</td></tr>
+            <tr><th>7</th><td>Only now the due downloads: profiles, earnings, stats, history, gap fill</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 9: data + network -->
+<div class="page">
+  <div class="run top"><b>6 · Data and network</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">6</span>Data and network</h2>
+    <p class="lead">The device was designed to run all day on free API tiers, and often over a phone's hotspot, so every request is budgeted: one reused TLS connection per API, polling only while the market is open, and big downloads only when they are due.</p>
+    <h3 style="margin-top:2pt;">Endpoints</h3>
+    <table>
+      <thead><tr><th>API</th><th>Endpoint</th><th>Gives</th><th class="r">Size</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td>Finnhub</td><td class="mono">/quote</td><td>price, change, day high/low, open, prev close</td><td class="r">~0.1 KB</td><td>each symbol every 60 s while open</td></tr>
+        <tr><td>Finnhub</td><td class="mono">/quote</td><td>11 sector ETFs + SPY</td><td class="r">~0.1 KB</td><td>a pass every 300 s while open</td></tr>
+        <tr><td>Finnhub</td><td class="mono">/stock/profile2</td><td>company name</td><td class="r">~0.44 KB</td><td>every 30 days</td></tr>
+        <tr><td>Finnhub</td><td class="mono">/stock/metric</td><td>52-week range, EPS, market cap</td><td class="r">~196 KB</td><td>every 7 days, streamed + filtered</td></tr>
+        <tr><td>Finnhub</td><td class="mono">/calendar/earnings</td><td>next earnings date and time</td><td class="r">~0.19 KB</td><td>weekly, or when the date has passed</td></tr>
+        <tr><td>Twelve Data</td><td class="mono">/time_series</td><td>daily closes, 30-min and 5-min bars (CSV)</td><td class="r">~29 KB</td><td>once per finished session; gap fill</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div>
+        <h3>Call budget</h3>
+        <p>Finnhub's free tier allows 60 calls per minute. The quote task fetches one symbol about every 2 s, so each of the 7 watchlist symbols is refreshed every 60 s (7 calls/min); the sector pass adds 12 calls every 5 minutes (~2.4/min). Measured over the soak: <b>~515 calls/hour (8.6/min)</b> while open and none when closed. Twelve Data's basic plan (8/min, 800/day) was used 15 times in that day.</p>
+        <h3>Charts without a candle API</h3>
+        <p>Finnhub's candle endpoint is paid-only, so the device builds history itself: each quote becomes a chart point (390 per session), saved to flash every 5 minutes and restored at boot. If the chart has a hole longer than 20 minutes (device off, Wi-Fi lost), Twelve Data 5-minute bars fill it; live points always win.</p>
+      </div>
+      <div>
+        <h3>Market calendar</h3>
+        <p>Time comes from SNTP with the zone <code>EST5EDT,M3.2.0,M11.1.0</code>. Sessions, the ten NYSE holidays (with weekend observance and Easter-based Good Friday) and the 1 PM early closes are computed by rule in <code>market_core/market_calendar</code>, with no API calls. One-off closures can't be predicted by rule.</p>
+        <h3>Wi-Fi</h3>
+        <ul class="dots">
+          <li>No saved network, or no connection within 20 s: the device starts a <code>MarketTracker-XXXX</code> hotspot with a random 8-digit password shown on screen and a captive portal at 192.168.4.1.</li>
+          <li>A failed boot attempt is retried every 4 s; from the setup screen, every 30 s while no phone is connected.</li>
+          <li>After the first connection, dropouts only reconnect. Holding BACK at power-on erases the saved network.</li>
+        </ul>
+        <h3>Security</h3>
+        <p>Every request is HTTPS with the server certificate checked against three pinned root CAs. The keys are sent in a header and compiled in from a gitignored <code>.env</code>.</p>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 10: display subsystem -->
+<div class="page">
+  <div class="run top"><b>7 · Display subsystem</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">7</span>Display subsystem</h2>
+    <p class="lead">The DFRobot display library's SPI code made a full-screen repaint take 595 ms: each fill sent 2 SPI calls per pixel, pixel blocks went out 1 byte per transfer, and every window took 7 transactions. The firmware keeps the library for initialization and replaces its drawing calls.</p>
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:2pt;">How the fast path works</h3>
+        <ul class="dots">
+          <li><code>TrackerScreen</code> subclasses the library's driver and overrides <code>fillRect</code>, <code>drawPixel</code> and the line calls. They are virtual in Adafruit_GFX, so the library's lines, circles and text use the fast path too.</li>
+          <li>One SPI transaction per window: column range, row range, RAM write, then the pixel bytes in bulk from a 480-pixel pattern buffer.</li>
+          <li>The clock went from 20 to 40 MHz, and the panel switched from 18-bit to 16-bit color (one less byte per pixel).</li>
+          <li>Text is rendered into strips and pushed as a few block writes per string; chart lines are drawn as one vertical span per column.</li>
+          <li>While an alert banner is up, the fast path skips the top 30 rows, so the screen underneath keeps updating.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Measured</h3>
+        <table>
+          <thead><tr><th>Operation</th><th class="r">Library</th><th class="r">Fast path</th></tr></thead>
+          <tbody>
+            <tr><th>Full-screen fill</th><td class="r">595 ms</td><td class="r">70 ms</td></tr>
+            <tr><th>Effective SPI rate</th><td class="r">6.2 Mbit/s</td><td class="r">34.7 Mbit/s</td></tr>
+            <tr><th>One pixel</th><td class="r">118 µs</td><td class="r">25 µs*</td></tr>
+            <tr><th>Home full redraw</th><td class="r">1.45 s</td><td class="r">182 ms</td></tr>
+            <tr><th>Detail full redraw</th><td class="r">1.45 s</td><td class="r">~190 ms</td></tr>
+            <tr><th>Sector map</th><td class="r">–</td><td class="r">168 ms</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted">* at 20 MHz, before the 40 MHz step.</p>
+      </div>
+    </div>
+    <h3>Code: a filled rectangle in one transaction (<code>src/hal/display.cpp</code>)</h3>
+<pre>void fillRect(int16_t x, int16_t y, int16_t w, int16_t h, uint16_t color) override {
+  <span class="c">// ... clip to the screen and below the protected banner strip ...</span>
+  uint32_t n = (uint32_t)w * h;
+  if (color != fillColor) { fillColor = color; fillBufPx = 0; }
+  if (fillBufPx &lt; need) {                 <span class="c">// extend the color pattern only as far as needed</span>
+    uint8_t px[3];
+    toPanel(color, px);                    <span class="c">// RGB565, high byte first</span>
+    for (int i = fillBufPx; i &lt; need; i++) memcpy(fillBuf + i * BPP, px, BPP);
+    fillBufPx = need;
+  }
+  busBegin();
+  window(x0, y0, x1, y1);                  <span class="c">// CASET, RASET, RAMWR</span>
+  while (n) {                              <span class="c">// stream the pattern until the window is full</span>
+    uint32_t k = n &lt; FILL_PX ? n : FILL_PX;
+    SPI.writeBytes(fillBuf, k * BPP);
+    n -= k;
+  }
+  busEnd();
+}</pre>
+    <h3>Touch</h3>
+    <p>The GT911 is constructed so the library can't reset it; the firmware runs the datasheet reset sequence itself. The library's landscape remap was off by 160 px, so raw portrait coordinates are converted directly (with the Y axis flipped for this panel). The library reports brief gaps mid-press, so a finger counts as lifted only after 3 empty scans; each touch becomes one tap event on the same queue as the buttons.</p>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 11: screens 1 -->
+<div class="page">
+  <div class="run top"><b>8 · Screens and controls</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">8</span>Screens and controls</h2>
+    <p class="lead">All screens use the display's built-in 6 × 8 font scaled to whole multiples, with no anti-aliasing. The renders below come from the firmware's own drawing code compiled for the PC (<code>tools/preview</code>), with sample prices, in the default Graphite theme.</p>
+    <div class="cols shots">
+      <figure><img class="px" src="../images/screens/02_home.png" alt=""><figcaption><b>Home.</b> Market phase and countdown, ET date/time, 5 stocks with sparklines, 2 index ETFs. "E 7D" marks earnings within a week.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/03_detail_1d.png" alt=""><figcaption><b>Detail, 1D.</b> Session chart from 9:30 to the close; T = price target, P = previous close.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/05b_detail_5d.png" alt=""><figcaption><b>Detail, 5D.</b> 30-minute steps over five sessions, day boundaries as grid lines.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/04_detail_vs_spy.png" alt=""><figcaption><b>VS SPY.</b> Stock and S&amp;P 500 rebased to 0 % at the start of the range, with the difference.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/05_detail_stats.png" alt=""><figcaption><b>Stats.</b> Open, day range, previous close, 52-week range, P/E, market cap, next earnings.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/06_sectors.png" alt=""><figcaption><b>Sectors.</b> Squarified treemap sized by S&amp;P 500 weight (floor 3 %), color saturating at ±3 %.</figcaption></figure>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 12: screens 2 + controls -->
+<div class="page">
+  <div class="run top"><b>8 · Screens and controls</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <div class="cols3">
+      <figure style="margin-top:0;"><img class="px" src="../images/screens/07_clock.png" alt=""><figcaption><b>Overnight clock</b> while the market is closed.</figcaption></figure>
+      <figure style="margin-top:0;"><img class="px" src="../images/screens/08_banner_target.png" alt=""><figcaption><b>Alert banner</b> (price target) over Home.</figcaption></figure>
+      <figure style="margin-top:0;"><img class="px" src="../images/screens/09_settings_p1.png" alt=""><figcaption><b>Settings</b>, page 1 of 2.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/10d_keyboard.png" alt=""><figcaption><b>Watchlist editor</b>: on-screen keyboard.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/11_diag_device.png" alt=""><figcaption><b>Diagnostics</b>: device, network, data tabs.</figcaption></figure>
+      <figure><img class="px" src="../images/screens/12_wifi_setup.png" alt=""><figcaption><b>Wi-Fi setup</b> with the hotspot password.</figcaption></figure>
+    </div>
+    <h3>Controls</h3>
+    <table>
+      <thead><tr><th>Input</th><th>Action</th></tr></thead>
+      <tbody>
+        <tr><th>PREV / NEXT</th><td>Move the highlight; on Detail, the previous / next stock</td></tr>
+        <tr><th>SELECT</th><td>Open the highlighted item; on Detail, step 1H → 1D → 5D → 1M → STATS</td></tr>
+        <tr><th>BACK</th><td>Back one screen; held 2 s from any screen: Settings; held at power-on: erase Wi-Fi</td></tr>
+        <tr><th>Tap</th><td>Stock row → Detail; index line → Sectors; ☰ → Settings; chart → VS SPY on/off; tabs and buttons</td></tr>
+      </tbody>
+    </table>
+    <h3>Screen cycle</h3>
+    <p>Home (30 s) → Detail of stock 1 (20 s: 1D chart, then stats from halfway) → Home → … → stock 5 → Sector map → Home. Any input <b>pins</b> the current screen until BACK; PREV/NEXT then move between stocks. While the market is closed and the overnight clock is on, the clock takes over after 60 s without input and hands back at the open. Screen changes from input are instant; auto-cycle changes fade through the backlight (Settings › Transitions: RAPID / HYBRID / SMOOTH).</p>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 13: settings, alerts, storage -->
+<div class="page">
+  <div class="run top"><b>9 · Settings, alerts and storage</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">9</span>Settings, alerts and storage</h2>
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:2pt;">Settings (saved at once, kept across restarts)</h3>
+        <table class="small">
+          <thead><tr><th>Setting</th><th>Options</th><th>Default</th></tr></thead>
+          <tbody>
+            <tr><th>Watchlist</th><td>5 stocks, 2 of SPY/QQQ/DIA/IWM, targets</td><td>NVDA AMD INTC VRT AAPL; SPY QQQ</td></tr>
+            <tr><th>Auto cycle</th><td>on / off</td><td>on</td></tr>
+            <tr><th>Cycle speed</th><td>fast / normal / slow</td><td>normal</td></tr>
+            <tr><th>Transitions</th><td>rapid / hybrid / smooth</td><td>hybrid</td></tr>
+            <tr><th>Sector map</th><td>sized / grid</td><td>sized</td></tr>
+            <tr><th>Overnight clock</th><td>on / off</td><td>on</td></tr>
+            <tr><th>Theme</th><td>Graphite, Amber, Classic, Phosphor, Ice</td><td>Graphite</td></tr>
+            <tr><th>Brightness</th><td>100 % to 20 %</td><td>100 %</td></tr>
+            <tr><th>Night dimming</th><td>off, 22–07, 23–07, 21–06, 00–06</td><td>22–07</td></tr>
+            <tr><th>Price alerts</th><td>off, ±2 / 3 / 5 / 10 %</td><td>off</td></tr>
+            <tr><th>Click sounds</th><td>on / off</td><td>on</td></tr>
+            <tr><th>Chime</th><td>on / off</td><td>on</td></tr>
+            <tr><th>Wi-Fi</th><td>reopen setup (keeps the saved network)</td><td>–</td></tr>
+            <tr><th>Diagnostics</th><td>device / network / data</td><td>–</td></tr>
+            <tr><th>Re-download data</th><td>action, tap twice</td><td>–</td></tr>
+            <tr><th>Restart</th><td>action, saves charts first</td><td>–</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Alerts</h3>
+        <ul class="dots">
+          <li><b>Daily move:</b> fires when a stock's change on the day crosses the threshold, once per direction per day. Rising notes A5-D6-G6 when up, falling when down.</li>
+          <li><b>Price targets:</b> one above and one below the price per stock, set on a keypad. One-shot: disarmed when hit, shown as "hit" until cleared. Sound G6-C7-G6-C7; shown as an amber dashed line on the chart.</li>
+          <li>Both wait until 5 minutes after the open and only count quotes fetched after that, so pre-open prices can't trigger them and the open chime is heard.</li>
+          <li>The banner sits on top for 10 s while the screen underneath keeps running. Text or SELECT opens the stock; X or BACK clears it.</li>
+          <li>Fired flags and targets are saved, so a restart never repeats an alert.</li>
+        </ul>
+        <h3>Flash storage</h3>
+        <table class="small">
+          <thead><tr><th>LittleFS file</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">/intraday.bin</td><td>today's chart points, every 5 min</td></tr>
+            <tr><td class="mono">/history.bin</td><td>daily closes + 30-min bars</td></tr>
+            <tr><td class="mono">/fundamentals.bin</td><td>52-week range, EPS, shares</td></tr>
+            <tr><td class="mono">/profiles.bin</td><td>company names</td></tr>
+            <tr><td class="mono">/earnings.bin</td><td>next earnings dates</td></tr>
+            <tr><td class="mono">/sectors.bin</td><td>last full sector pass</td></tr>
+          </tbody>
+        </table>
+        <table class="small">
+          <thead><tr><th>NVS namespace</th><th>Contents</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">wifi</td><td>saved network</td></tr>
+            <tr><td class="mono">settings</td><td>versioned settings blob</td></tr>
+            <tr><td class="mono">watchlist</td><td>stocks and index choices</td></tr>
+            <tr><td class="mono">targets · alerts</td><td>price targets, fired flags</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Each file is written to <code>.tmp</code> and then renamed, so a power cut never leaves a half-written file. Settings fields are only ever appended, so older saves still load.</p>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<!-- ============================================================ 14: performance, reliability, testing -->
+<div class="page">
+  <div class="run top"><b>10 · Performance, reliability and testing</b><span>ESP32 Market Tracker</span></div>
+  <main>
+    <h2><span class="num">10</span>Performance, reliability and testing</h2>
+    <div class="cols">
+      <div>
+        <h3 style="margin-top:2pt;">Soak test (firmware 10.1, 2026-11-24)</h3>
+        <table class="small">
+          <tbody>
+            <tr><th>Duration</th><td>~11 h: a full session plus 4.5 h closed</td></tr>
+            <tr><th>Restarts</th><td>0 (uptime continuous)</td></tr>
+            <tr><th>Wi-Fi</th><td>0 drops, −49 to −57 dBm</td></tr>
+            <tr><th>Feed errors</th><td>0</td></tr>
+            <tr><th>Free RAM</th><td>134–135 KB all session; lowest 75.7 KB</td></tr>
+            <tr><th>Largest block</th><td>dipped to 73.7 KB once, back to 114 KB</td></tr>
+            <tr><th>API calls</th><td>Finnhub 3,393 that day; Twelve Data 15</td></tr>
+            <tr><th>Boot</th><td>all prices 9.3 s after power-on</td></tr>
+          </tbody>
+        </table>
+        <p class="small">Findings fixed in firmware 12.0: false alerts at 9:30 from pre-open quotes (now held until open + 5 min), and the Detail redraw reaching 267 ms with a full day chart (now drawn as one span per column).</p>
+        <h3>Reliability features</h3>
+        <ul class="dots small">
+          <li>Quote-task watchdog: a download step stuck for 180 s saves the charts and restarts the device; the next boot reports why.</li>
+          <li>Loop watchdog (15 s) on the UI core.</li>
+          <li>Big downloads wait 5 minutes if the largest free block is below 45 KB.</li>
+          <li>Hourly health log over USB: uptime, memory, Wi-Fi signal and drops, API counts, errors, last quote age.</li>
+          <li>Messages for a ticker that was replaced in the meantime are dropped (slot generation counter).</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-top:2pt;">Unit tests (<code>pio test -e native</code>)</h3>
+        <table class="small">
+          <thead><tr><th>Suite</th><th class="r">Tests</th></tr></thead>
+          <tbody>
+            <tr><td>market_calendar</td><td class="r">10</td></tr>
+            <tr><td>history (CSV parsing, sessions)</td><td class="r">12</td></tr>
+            <tr><td>chart_math</td><td class="r">9</td></tr>
+            <tr><td>treemap (incl. worst-case text in every tile)</td><td class="r">9</td></tr>
+            <tr><td>fundamentals · price_targets</td><td class="r">6 · 6</td></tr>
+            <tr><td>alerts</td><td class="r">5</td></tr>
+            <tr><td>earnings · night_mode · price_series</td><td class="r">4 · 4 · 4</td></tr>
+            <tr><td>profile_parser · symbol_text</td><td class="r">4 · 4</td></tr>
+            <tr><td>quote_parser (real responses)</td><td class="r">3</td></tr>
+            <tr class="total"><td>13 suites</td><td class="r">80</td></tr>
+          </tbody>
+        </table>
+        <p class="small">The hardware-free logic lives in <code>lib/market_core</code> without <code>Arduino.h</code>, so it compiles and runs on the PC. Every screen can also be rendered on the PC (<code>tools/preview</code>) and compared against the design mockups.</p>
+        <h3>Known limitations</h3>
+        <ul class="dots small">
+          <li>Free-tier quotes, not exchange-grade real time; charts have one point per minute.</li>
+          <li>One-off market closures can't be predicted by rule.</li>
+          <li>2.4 GHz Wi-Fi only; networks with a web login page aren't supported.</li>
+          <li>No battery or power switch: unplug to turn off.</li>
+        </ul>
+        <h3>Revision history</h3>
+        <table class="small">
+          <tbody><tr><th>1.0</th><td>December 2026: first release, firmware 12.0</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <div class="run bottom"><span>ESP32 Market Tracker · Data sheet</span><span class="pg"></span></div>
+</div>
+
+<script>
+  // Page numbers, and a check that no page's content overflows (read back with --dump-dom).
+  const pages = document.querySelectorAll('.page');
+  const over = [];
+  pages.forEach((p, i) => {
+    p.querySelector('.pg').textContent = 'Page ' + (i + 1) + ' of ' + pages.length;
+    const m = p.querySelector('main');
+    if (m.scrollHeight > m.clientHeight + 1) over.push((i + 1) + ':' + (m.scrollHeight - m.clientHeight));
+  });
+  document.body.setAttribute('data-overflow', over.join(' ') || 'none');
+</script>
+</body>
+</html>
